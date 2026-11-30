@@ -178,7 +178,7 @@ public class MainActivity extends Activity {
     private void buildInterface() {
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
-        root.setPadding(10, 6, 10, 5);
+        root.setPadding(12, 7, 12, 6);
         root.setBackgroundColor(BG);
         setContentView(root);
 
@@ -194,7 +194,7 @@ public class MainActivity extends Activity {
 
         statusText = text("INICIALIZANDO BLUETOOTH…", 11, 0xFFFFD166, true);
         header.addView(statusText);
-        root.addView(header, new LinearLayout.LayoutParams(-1, 36));
+        root.addView(header, new LinearLayout.LayoutParams(-1, 44));
 
         LinearLayout controlRow = new LinearLayout(this);
         controlRow.setGravity(Gravity.CENTER_VERTICAL);
@@ -210,9 +210,9 @@ public class MainActivity extends Activity {
             vibrationEnabled = !vibrationEnabled;
             vibrationButton.setText(vibrationEnabled ? "VIBRAÇÃO: ON" : "VIBRAÇÃO: OFF");
         });
-        controlRow.addView(pairButton, new LinearLayout.LayoutParams(0, 34, 2.1f));
-        controlRow.addView(soundButton, new LinearLayout.LayoutParams(0, 34, 1f));
-        controlRow.addView(vibrationButton, new LinearLayout.LayoutParams(0, 34, 1.25f));
+        controlRow.addView(pairButton, new LinearLayout.LayoutParams(0, 40, 2.1f));
+        controlRow.addView(soundButton, new LinearLayout.LayoutParams(0, 40, 1f));
+        controlRow.addView(vibrationButton, new LinearLayout.LayoutParams(0, 40, 1.25f));
         root.addView(controlRow);
 
         LinearLayout statusPanel = new LinearLayout(this);
@@ -224,17 +224,15 @@ public class MainActivity extends Activity {
         statusPanel.addView(deviceText, new LinearLayout.LayoutParams(0, 25, 1));
         helpText = text("Aguardando inicialização do perfil HID…", 9, MUTED, false);
         statusPanel.addView(helpText, new LinearLayout.LayoutParams(0, 25, 1.6f));
-        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, 30);
+        LinearLayout.LayoutParams sp = new LinearLayout.LayoutParams(-1, 38);
         sp.setMargins(0, 4, 0, 4);
         root.addView(statusPanel, sp);
 
-        ScrollView scroll = new ScrollView(this);
-        scroll.setFillViewport(true);
         LinearLayout keyboard = new LinearLayout(this);
         keyboard.setOrientation(LinearLayout.VERTICAL);
         keyboard.setGravity(Gravity.CENTER);
-        scroll.addView(keyboard);
-        root.addView(scroll, new LinearLayout.LayoutParams(-1, 0, 1));
+        keyboard.setPadding(2, 1, 2, 1);
+        root.addView(keyboard, new LinearLayout.LayoutParams(-1, 0, 1f));
 
         addRow(keyboard, new String[][] {
             {"ESC","Esc"},{"F1","F1"},{"F2","F2"},{"F3","F3"},{"F4","F4"},
@@ -286,7 +284,7 @@ public class MainActivity extends Activity {
             int hue = (int) ((i * 35f + keys.length * 10f) % 360);
             int accent = Color.HSVToColor(new float[]{hue, 0.86f, 1f});
             Button key = actionButton(label, accent);
-            key.setTextSize(label.length() > 4 ? 9 : 11);
+            key.setTextSize(label.length() > 5 ? 10 : (label.length() > 3 ? 12 : 16));
             key.setOnTouchListener((view, event) -> {
                 switch (event.getActionMasked()) {
                     case MotionEvent.ACTION_DOWN:
@@ -304,11 +302,11 @@ public class MainActivity extends Activity {
                         return true;
                 }
             });
-            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, 35, keyWeight(id));
-            params.setMargins(1, 2, 1, 2);
+            LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, keyWeight(id));
+            params.setMargins(2, 2, 2, 2);
             row.addView(key, params);
         }
-        parent.addView(row, new LinearLayout.LayoutParams(-1, -2));
+        parent.addView(row, new LinearLayout.LayoutParams(-1, 0, 1f));
     }
 
     private float keyWeight(String id) {
@@ -334,9 +332,9 @@ public class MainActivity extends Activity {
         button.setText(value);
         button.setTextColor(TEXT);
         button.setAllCaps(false);
-        button.setTextSize(10);
+        button.setTextSize(11);
         button.setTypeface(Typeface.DEFAULT_BOLD);
-        button.setPadding(2, 0, 2, 0);
+        button.setPadding(5, 0, 5, 0);
         button.setMinHeight(0);
         button.setMinimumHeight(0);
         button.setBackground(roundRect(0xFF151B29, accent, 8));
