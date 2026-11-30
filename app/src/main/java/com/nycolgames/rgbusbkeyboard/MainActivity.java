@@ -179,11 +179,17 @@ public class MainActivity extends Activity {
         root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
         root.setPadding(12, 7, 12, 6);
-        root.setBackgroundColor(BG);
+        GradientDrawable screenBackground = new GradientDrawable(
+            GradientDrawable.Orientation.TL_BR,
+            new int[] { 0xFF080B14, 0xFF111A2C, 0xFF090D18 }
+        );
+        root.setBackground(screenBackground);
         setContentView(root);
 
         LinearLayout header = new LinearLayout(this);
         header.setGravity(Gravity.CENTER_VERTICAL);
+        header.setPadding(8, 0, 8, 0);
+        header.setBackground(roundRect(0xFF131D30, 0xFF2B4262, 12));
         TextView brand = text("RGB", 20, CYAN, true);
         TextView brand2 = text("  USB KEYBOARD", 17, TEXT, true);
         LinearLayout brandGroup = new LinearLayout(this);
@@ -284,6 +290,12 @@ public class MainActivity extends Activity {
             int hue = (int) ((i * 35f + keys.length * 10f) % 360);
             int accent = Color.HSVToColor(new float[]{hue, 0.86f, 1f});
             Button key = actionButton(label, accent);
+            key.setBackground(keyBackground(accent));
+            key.setElevation(4f);
+            key.setShadowLayer(5f, 0f, 0f, accent);
+            key.setIncludeFontPadding(false);
+            key.setMinWidth(0);
+            key.setMinimumWidth(0);
             key.setTextSize(label.length() > 5 ? 10 : (label.length() > 3 ? 12 : 16));
             key.setOnTouchListener((view, event) -> {
                 switch (event.getActionMasked()) {
@@ -303,7 +315,7 @@ public class MainActivity extends Activity {
                 }
             });
             LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(0, -1, keyWeight(id));
-            params.setMargins(2, 2, 2, 2);
+            params.setMargins(3, 2, 3, 2);
             row.addView(key, params);
         }
         parent.addView(row, new LinearLayout.LayoutParams(-1, 0, 1f));
@@ -337,8 +349,19 @@ public class MainActivity extends Activity {
         button.setPadding(5, 0, 5, 0);
         button.setMinHeight(0);
         button.setMinimumHeight(0);
-        button.setBackground(roundRect(0xFF151B29, accent, 8));
+        button.setBackground(roundRect(0xFF19253A, accent, 11));
+        button.setElevation(3f);
         return button;
+    }
+
+    private GradientDrawable keyBackground(int accent) {
+        GradientDrawable drawable = new GradientDrawable(
+            GradientDrawable.Orientation.TOP_BOTTOM,
+            new int[] { 0xFF26344B, 0xFF111A29 }
+        );
+        drawable.setCornerRadius(10);
+        drawable.setStroke(2, accent);
+        return drawable;
     }
 
     private GradientDrawable roundRect(int fill, int stroke, int radius) {
